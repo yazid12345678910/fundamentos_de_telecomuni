@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.2 Multiplexación</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 12px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 25px;
+}
+pre{
+    background: #eef2f7;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 60%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.2 Multiplexación</h1>
+
+<h2>¿Qué es la Multiplexación?</h2>
+<p>
+La <strong>multiplexación</strong> es una técnica que permite transmitir múltiples
+señales independientes por un mismo canal de comunicación, optimizando el uso
+del medio físico disponible. En lugar de dedicar un canal completo a cada señal,
+la multiplexación combina varias señales para enviarlas juntas y luego separarlas
+en el destino.
+</p>
+
+<p>
+Esta técnica es esencial en telecomunicaciones modernas para mejorar la
+eficiencia de redes telefónicas, de datos, inalámbricas, fibra óptica y satelitales.
+</p>
+
+<h2>¿Por qué se usa Multiplexación?</h2>
+<ul>
+    <li>Optimizar el uso de un canal físico.</li>
+    <li>Reducir costos de infraestructura.</li>
+    <li>Aumentar la capacidad de transmisión.</li>
+    <li>Facilitar la transmisión de múltiples servicios (voz, datos y video).</li>
+</ul>
+
+<h2>Tipos principales de Multiplexación</h2>
+
+1. Multiplexación por División de Tiempo (TDM)
+<p>
+En TDM, cada señal se asigna a un intervalo de tiempo fijo en el canal. Las señales
+se envían una tras otra en la misma portadora, pero en diferentes momentos.
+</p>
+
+<pre>
+Time Slot:
+| S1 | S2 | S3 | S1 | S2 | S3 | ...
+</pre>
+
+<ul>
+    <li>TDM Sincrónico: slots fijos independientemente de si hay datos o no.</li>
+    <li>TDM Estadístico: slots asignados según demanda de datos.</li>
+</ul>
+
+<h2>2. Multiplexación por División de Frecuencia (FDM)</h2>
+<p>
+En FDM se asignan distintos <strong>rangos de frecuencia</strong> a cada señal dentro
+de un mismo canal. Todas las señales se transmiten simultáneamente pero en
+diferentes bandas de frecuencia.
+</p>
+
+<pre>
+|--------FDM Channel--------|
+|--S1--|----S2----|--S3--|
+</pre>
+
+<ul>
+    <li>Se requiere separación de bandas y filtros precisos.</li>
+    <li>Muy usada en radio y TV.</li>
+</ul>
+
+<h2>3. Multiplexación por División de Longitud de Onda (WDM)</h2>
+<p>
+Similar a FDM, pero en sistemas de <strong>fibra óptica</strong>. Cada señal usa
+una longitud de onda distinta en el mismo cable de fibra.
+</p>
+
+<pre>
+|--λ1--|--λ2--|--λ3--| Fibra Óptica |
+</pre>
+
+<ul>
+    <li>Permite transmitir cientos de señales simultáneamente.</li>
+    <li>Utilizada en redes troncales de alta capacidad.</li>
+</ul>
+
+<h2>4. Multiplexación por División de Código (CDM)</h2>
+<p>
+Cada señal se codifica con un patrón único antes de transmitir. Las señales se
+mezclan, pero cada receptor puede recuperar su información utilizando el
+mismo patrón de código.
+</p>
+
+<p>
+Frecuentemente usada en tecnologías inalámbricas modernas.
+</p>
+
+<h2>Comparación de tipos de Multiplexación</h2>
+<table>
+<tr>
+    <th>Método</th><th>Cómo opera</th><th>Aplicación típica</th>
+</tr>
+<tr>
+    <td>TDM</td><td>Divide en tiempo</td><td>Telefonía digital</td>
+</tr>
+<tr>
+    <td>FDM</td><td>Divide en frecuencia</td><td>Radio/TV</td>
+</tr>
+<tr>
+    <td>WDM</td><td>Divide en longitud de onda</td><td>Fibra óptica</td>
+</tr>
+<tr>
+    <td>CDM</td><td>Divide por códigos</td><td>Redes inalámbricas</td>
+</tr>
+</table>
+
+<h2>Aplicaciones de la Multiplexación</h2>
+<ul>
+    <li>Telefonía digital</li>
+    <li>Transmisión de datos en redes WAN</li>
+    <li>Fibra óptica de alta capacidad</li>
+    <li>Redes celulares (4G/5G)</li>
+    <li>Sistemas de TV por cable</li>
+</ul>
+
+<h2>Diagrama simplificado de TDM y FDM</h2>
+
+<pre>
+TDM:
+Tiempo → |S1|S2|S3|S1|S2|S3|...
+
+FDM:
+Frec → |S1| |S2|   |S3|   
+      ---------------------
+</pre>
+
+<!-- VIDEOS -->
+<h2>Videos complementarios</h2>
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?&q=Multiplexaci%c3%b3n.+en+telecomunicaciones+PDF&qpvt=Multiplexaci%c3%b3n.+en+telecomunicaciones+PDF&mid=A3E7DA2DE3A50932732BA3E7DA2DE3A50932732B&mmscn=mtsc&aps=0&FORM=VRDGAR" target="_blank">
+Video: Multiplexación en telecomunicaciones (explicación con PDF)
+</a>
+</p>
+
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?q=Multiplexaci%c3%b3n.+en+telecomunicaciones+pdf&mid=8D1CAAA2847FAB7770EF8D1CAAA2847FAB7770EF&FORM=VIRE" target="_blank">
+Video: Multiplexación (complementario)
+</a>
+</p>
+
+<h2>Resumen</h2>
+<p>
+La multiplexación es una técnica fundamental en telecomunicaciones que permite
+transmitir múltiples señales a través de un mismo canal, ya sea dividiendo el
+tiempo, la frecuencia, la longitud de onda o mediante códigos. Sin multiplexación,
+las redes modernas no podrían alcanzar el nivel de eficiencia y capacidad que
+tenemos hoy.
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

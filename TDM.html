@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.2.1 TDM – División de Tiempo</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1150px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+}
+pre{
+    background: #eef2f7;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+img{
+    max-width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.35);
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.2.1 TDM – Multiplexación por División de Tiempo</h1>
+
+<h2>¿Qué es la TDM?</h2>
+<p>
+La <strong>multiplexación por división de tiempo (TDM)</strong> es una técnica de
+telecomunicaciones que permite compartir un mismo canal de transmisión entre
+varios usuarios, asignando a cada uno el uso completo del ancho de banda durante
+intervalos de tiempo específicos llamados <em>ranuras de tiempo</em> o
+<strong>time slots</strong>.
+</p>
+
+<p>
+Esta técnica organiza la información en estructuras llamadas <strong>tramas</strong>,
+las cuales contienen un conjunto fijo de ranuras asignadas a cada canal de entrada.
+Una vez transmitida una trama completa, el proceso se repite de forma cíclica.
+</p>
+
+<h2>Características principales de la TDM</h2>
+<ul>
+    <li>Cada usuario utiliza todo el ancho de banda, pero solo durante su intervalo de tiempo.</li>
+    <li>El canal de transmisión debe tener una velocidad mayor que la de las señales individuales.</li>
+    <li>Las señales se organizan en tramas con ranuras de tiempo fijas.</li>
+    <li>Se utiliza principalmente con señales digitales.</li>
+</ul>
+
+<h2>Funcionamiento de la Multiplexación TDM</h2>
+<p>
+El multiplexor TDM muestrea de forma cíclica las señales de entrada provenientes de
+diferentes usuarios. Cada muestra se coloca en una ranura de tiempo dentro de la
+trama y se transmite por una línea de alta velocidad.
+</p>
+
+<pre>
+Trama TDM:
+| Canal 1 | Canal 2 | Canal 3 | Canal 4 |
+</pre>
+
+<p>
+Una vez que la trama llega al receptor, un <strong>demultiplexor</strong> se encarga de
+separar la información y entregarla al usuario correspondiente, respetando el orden
+temporal.
+</p>
+
+<h2>TDM a nivel de bit y a nivel de carácter</h2>
+<ul>
+    <li><strong>TDM a nivel de bit:</strong> cada trama transporta un solo bit de cada dispositivo.</li>
+    <li><strong>TDM a nivel de carácter:</strong> cada trama transporta un carácter completo por canal.</li>
+</ul>
+
+<p>
+El TDM de carácter es más eficiente, ya que requiere menos bits de control y reduce
+la sobrecarga del sistema.
+</p>
+
+<!-- IMAGEN -->
+<h2>Esquema de la Multiplexación por División de Tiempo</h2>
+
+<p style="text-align:center;">
+<a href="https://image3.slideserve.com/5471319/multiplexi-n-por-divisi-n-de-tiempo2-l.jpg" target="_blank">
+<img src="https://image3.slideserve.com/5471319/multiplexi-n-por-divisi-n-de-tiempo2-l.jpg"
+     alt="Esquema de multiplexación por división de tiempo TDM">
+</a>
+</p>
+
+<p>
+En la imagen se observa cómo múltiples señales de entrada son combinadas por un
+multiplexor TDM en una sola señal de salida. Cada señal ocupa una ranura de tiempo
+diferente dentro de la trama. En el receptor, el demultiplexor separa nuevamente las
+señales originales.
+</p>
+
+<h2>Aplicaciones de la TDM</h2>
+<p>
+La técnica TDM es ampliamente utilizada en sistemas de transmisión digital, como
+los sistemas MIC (Modulación por Impulsos Codificados). Según las recomendaciones
+de la <strong>UIT</strong>, los sistemas europeos utilizan 30 canales de voz más 2 de
+control, formando tramas de 256 bits a una velocidad de 2.048 kbps.
+</p>
+
+<ul>
+    <li>Telefonía digital</li>
+    <li>Redes troncales de telecomunicaciones</li>
+    <li>Sistemas de transmisión E1 y T1</li>
+    <li>Infraestructura de operadores telefónicos</li>
+</ul>
+
+<h2>TDM sobre Protocolo IP (TDMoIP)</h2>
+<p>
+La <strong>TDMoIP</strong> permite transportar señales TDM tradicionales sobre redes
+IP o Ethernet. Esta tecnología encapsula las tramas TDM en paquetes IP, permitiendo
+su transmisión sin alterar la señalización original.
+</p>
+
+<p>
+A diferencia de la VoIP, la TDMoIP es transparente a los protocolos y permite
+utilizar PBX existentes, reduciendo costos y protegiendo la inversión en equipos.
+</p>
+
+
+<p>
+<a href="https://www.bing.com/ck/a?!&&p=44c2216c5a483b758257ab50fd7db6cda05922c6cdb6b07608cb6d10c1b3d021JmltdHM9MTc2NzU3MTIwMA&ptn=3&ver=2&hsh=4&fclid=0bffe78a-0506-65bc-30e2-f28b04e864b9&psq=+4.2.1+TDM+Divisi%c3%b3n+de+tiempo.+pdf&u=a1aHR0cHM6Ly9iaWJsaW90ZWNhLnV0Yi5lZHUuY28vbm90YXMvdGVzaXMvMDA1NDk3OS5wZGY&ntb=1" target="_blank">
+Monografía: “Multiplexación por División de Tiempo (TDM)” – Universidad Tecnológica de Bolívar (2009)
+</a>
+</p>
+
+
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?&q=+4.2.1+TDM+Divisi%c3%b3n+de+tiempo.+pdf&&mid=92F7F7585BAB06DD6DB492F7F7585BAB06DD6DB4&mmscn=mtsc&aps=0&FORM=VRDGAR" target="_blank">
+Video explicativo: TDM – División de Tiempo
+</a>
+</p>
+
+
+<p>
+La multiplexación por división de tiempo es una técnica fundamental en los sistemas
+de telecomunicaciones digitales. Permite compartir eficientemente un canal de alta
+velocidad entre múltiples usuarios, manteniendo sincronización, eficiencia y
+compatibilidad internacional.
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

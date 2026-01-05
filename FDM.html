@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.2.2 FDM – División de Frecuencia</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1200px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+}
+pre{
+    background: #eef2f7;
+    padding: 15px;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td{
+    border: 1px solid #aaa;
+    padding: 10px;
+    text-align: center;
+}
+th{
+    background: #0056b3;
+    color: white;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.2.2 FDM – Multiplexación por División de Frecuencia</h1>
+
+<h2>¿Qué es la FDM?</h2>
+<p>
+La <strong>multiplexación por división de frecuencia (FDM)</strong> es una técnica que
+permite transmitir múltiples señales simultáneamente a través de un mismo medio
+físico, asignando a cada señal un <strong>rango diferente de frecuencias</strong> dentro
+del canal disponible.
+</p>
+<h2>Esquema ilustrativo de la Multiplexación FDM</h2>
+
+<p style="text-align:center;">
+    <a href="https://www.bing.com/images/search?view=detailV2&ccid=65zCbfq%2f&id=DDFFAE4D7952FEACE882D73036A68DE419E849EB&thid=OIP.65zCbfq_-OLlgwyc0UumKQHaFj" target="_blank">
+        <img src="https://www.monografias.com/trabajos103/multiplexacion-division-frecuencia/img7.png"
+             alt="Esquema de multiplexación por división de frecuencia FDM"
+             style="max-width:90%; border-radius:12px; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+    </a>
+</p>
+
+<p>
+La imagen muestra un <strong>esquema típico de la multiplexación por división de
+frecuencia (FDM)</strong>. Cada señal ocupa un rango distinto del espectro de
+frecuencias y todas se transmiten de forma simultánea por el mismo medio.
+</p>
+
+<p>
+En el transmisor, cada señal modula una portadora diferente y posteriormente
+se combinan en un solo canal. En el receptor, filtros selectivos permiten separar
+cada banda y recuperar las señales originales sin interferencia.
+</p>
+
+<p>
+Todas las señales se transmiten al mismo tiempo, pero sin interferirse, gracias al
+uso de bandas separadas y filtros adecuados.
+</p>
+
+<h2>Principio de funcionamiento</h2>
+<p>
+Cada señal de entrada modula una portadora distinta. Posteriormente, todas las
+señales moduladas se combinan para formar una señal compuesta que ocupa un
+ancho de banda mayor.
+</p>
+
+<pre>
+Frecuencia →
+|---- C1 ----|---- C2 ----|---- C3 ----|---- C4 ----|
+----------------------------------------------------
+</pre>
+
+<p>
+En el receptor, filtros selectivos separan cada banda y permiten recuperar las
+señales originales.
+</p>
+
+<h2>Jerarquías de canalización en FDM</h2>
+
+<h3>Grupo Primario (G.P)</h3>
+<p>
+El <strong>Grupo Primario</strong> es la primera jerarquía de multiplexación en FDM y está
+constituido por <strong>12 canales telefónicos</strong>.
+</p>
+
+<ul>
+    <li>Cada canal ocupa 4 kHz.</li>
+    <li>Se utiliza modulación de banda lateral única (MDB-U).</li>
+    <li>El grupo completo ocupa el rango de <strong>60 a 108 kHz</strong>.</li>
+</ul>
+
+<h2>Distribución de frecuencias del Grupo Primario</h2>
+
+<pre>
+Frecuencia (kHz)
+108 ── Canal 1
+104 ── Canal 2
+100 ── Canal 3
+...
+64  ── Canal 11
+60  ── Canal 12
+</pre>
+
+<p>
+El <strong>canal 1 ocupa la frecuencia más alta</strong> y el <strong>canal 12 la más baja</strong>,
+siguiendo las normas internacionales de canalización.
+</p>
+
+<h2>Frecuencias piloto del Grupo Primario</h2>
+<ul>
+    <li>84.080 kHz a −20 dBm</li>
+    <li>84.140 kHz a −25 dBm</li>
+    <li>104.080 kHz a −20 dBm</li>
+</ul>
+
+<p>
+Las frecuencias piloto se utilizan para sincronización y control del sistema.
+</p>
+
+<h2>Modulación directa en el Grupo Primario</h2>
+<p>
+En la <strong>modulación directa</strong>, cada canal se modula directamente a la frecuencia
+que ocupará dentro del Grupo Primario.
+</p>
+
+<pre>
+| C1 | C2 | C3 | ... | C12 |
+104 100 96       60  kHz
+</pre>
+
+<h2>Modulación por pregrupos</h2>
+<p>
+En la <strong>modulación por pregrupos</strong>, primero se forman grupos pequeños
+(pregrupos), generalmente de 3 canales, y posteriormente estos se trasladan a la
+frecuencia final dentro del Grupo Primario.
+</p>
+
+<pre>
+PREGRUPO:
+| C10 | C11 | C12 |
+12    16    20 kHz
+</pre>
+
+<p>
+Esta técnica facilita el diseño y mantenimiento del sistema.
+</p>
+
+<h2>Comparación entre Modulación Directa y Pregrupos</h2>
+
+<table>
+<tr>
+    <th>Característica</th>
+    <th>Modulación Directa</th>
+    <th>Pregrupos</th>
+</tr>
+<tr>
+    <td>Complejidad</td>
+    <td>Alta</td>
+    <td>Menor</td>
+</tr>
+<tr>
+    <td>Flexibilidad</td>
+    <td>Baja</td>
+    <td>Alta</td>
+</tr>
+<tr>
+    <td>Uso práctico</td>
+    <td>Limitado</td>
+    <td>Más común</td>
+</tr>
+</table>
+
+<h2>Aplicaciones de la FDM</h2>
+<ul>
+    <li>Telefonía analógica tradicional</li>
+    <li>Sistemas de radio y televisión</li>
+    <li>Transmisión por cable coaxial</li>
+    <li>Sistemas de microondas</li>
+</ul>
+
+
+<p>
+<a href="https://www2.ulpgc.es/hege/almacen/download/37/37087/t8_mdf.pdf" target="_blank">
+Multiplexación en Frecuencia (FDM) – Universidad de Las Palmas de Gran Canaria
+</a>
+</p>
+
+
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?" target="_blank">
+Video explicativo: Multiplexación por División de Frecuencia (FDM)
+</a>
+</p>
+
+
+<p>
+La multiplexación por división de frecuencia permite transmitir múltiples señales
+simultáneamente utilizando diferentes bandas del espectro. La estructura de
+jerarquías, como el Grupo Primario, garantiza compatibilidad internacional y uso
+eficiente del ancho de banda en sistemas de telecomunicaciones analógicas.
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

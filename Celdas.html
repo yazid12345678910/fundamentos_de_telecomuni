@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.1.4 Celdas: ATM.</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 25px;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+
+/* Diagrama */
+.diagrama{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 30px 0;
+    text-align: center;
+}
+.bloque{
+    background: #e6f0ff;
+    padding: 15px;
+    border-radius: 10px;
+    width: 28%;
+    border: 2px solid #003366;
+}
+.flecha{
+    font-size: 35px;
+    color: #003366;
+}
+
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 60%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.1.4 Celdas: ATM.</h1>
+<h2>ATM (Asynchronous Transfer Mode)</h2>
+
+<h2>¿Qué es ATM?</h2>
+<p>
+El <strong>Modo de Transferencia Asíncrono (ATM)</strong> es una tecnología de
+telecomunicaciones utilizada para transportar <strong>voz, video y datos</strong>
+de manera eficiente y a alta velocidad. Al igual que <strong>X.25</strong> y
+<strong>Frame Relay</strong>, ATM emplea mecanismos de conmutación, pero se diferencia
+porque utiliza unidades de datos de <strong>tamaño fijo</strong> llamadas
+<strong>celdas</strong>.
+</p>
+
+<p>
+ATM es el protocolo de transmisión de la
+<strong>RDSI de Banda Ancha (B-ISDN)</strong> y puede operar a velocidades de
+<strong>155 Mbps</strong> hasta <strong>600 Mbps</strong> o más.
+</p>
+
+<h2>Características principales de ATM</h2>
+<ul>
+    <li>Utiliza celdas de tamaño fijo.</li>
+    <li>Soporta voz, video y datos simultáneamente.</li>
+    <li>Alta velocidad y bajo retardo.</li>
+    <li>Permite calidad de servicio garantizada (QoS).</li>
+    <li>Usado en redes LAN y WAN.</li>
+</ul>
+
+<h2>Estructura de una celda ATM</h2>
+<p>
+Cada celda ATM tiene un tamaño fijo de <strong>53 bytes</strong>, lo que incrementa
+la eficiencia de los conmutadores y reduce la latencia.
+</p>
+
+<ul>
+    <li><strong>Cabecera:</strong> contiene información de control, direccionamiento y calidad de servicio.</li>
+    <li><strong>Payload (carga útil):</strong> transporta los datos del usuario.</li>
+    <li><strong>CRC / Trailer:</strong> permite la detección y control de errores.</li>
+</ul>
+
+<h2>Campos de las celdas ATM</h2>
+<p>
+Las celdas ATM están formadas por diferentes campos que permiten su correcto
+funcionamiento dentro de la red:
+</p>
+
+<ul>
+    <li>Identificador de celda</li>
+    <li>Identificador de canal virtual</li>
+    <li>Bits de control</li>
+    <li>Campo de carga útil</li>
+    <li>Control y verificación de errores</li>
+</ul>
+
+<p>
+<a href="https://www.pchardwarepro.com/cuales-son-los-campos-de-las-celdas-atm/" target="_blank">
+Consultar campos de las celdas ATM – PcHardwarePro
+</a>
+</p>
+
+<h2>Proceso de operación de las celdas ATM</h2>
+<div class="diagrama">
+    <div class="bloque">
+        <strong>Emisor</strong><br>
+        Divide datos en celdas
+    </div>
+    <div class="flecha">➡</div>
+    <div class="bloque">
+        <strong>Red ATM</strong><br>
+        Transmisión asíncrona<br>
+        QoS
+    </div>
+    <div class="flecha">➡</div>
+    <div class="bloque">
+        <strong>Receptor</strong><br>
+        Reensambla los datos
+    </div>
+</div>
+
+<h3>Explicación del diagrama</h3>
+<p>
+El dispositivo emisor divide la información en celdas ATM, las cuales se
+transmiten a través de la red de manera asíncrona. Al llegar al destino,
+las celdas se reordenan y se reconstruyen para obtener los datos originales.
+</p>
+
+<h2>Concepto y funcionalidad de las celdas ATM</h2>
+<p>
+Las celdas ATM son unidades de información utilizadas para garantizar una
+<strong>transmisión eficiente, confiable y en tiempo real</strong>. Gracias a su
+tamaño fijo, permiten una mejor gestión del tráfico y asignación de ancho
+de banda.
+</p>
+
+<h2>Velocidades y niveles ATM</h2>
+<ul>
+    <li>OC-3: 155 Mbps</li>
+    <li>OC-12: 622 Mbps</li>
+</ul>
+
+<h2>Fuente confiable</h2>
+<p>
+<a href="https://www.cavsi.com/espanol/que-es-atm/" target="_blank">
+¿Qué es ATM? – CAVSI
+</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

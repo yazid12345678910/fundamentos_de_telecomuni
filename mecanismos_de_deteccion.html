@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>5.5 Detección y Corrección de Errores</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+    margin-top: 10px;
+}
+img{
+    display: block;
+    max-width: 90%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>5.5 Mecanismos de Detección y Corrección de Errores</h1>
+
+<p>
+Las redes deben transferir datos con total exactitud. Cuando los datos recibidos no coinciden con los enviados, 
+el sistema falla. Por ello, los sistemas de comunicación incorporan mecanismos de <strong>detección y corrección de errores</strong>.
+Estos mecanismos pueden implementarse en el nivel de enlace de datos o en el nivel de transporte del modelo OSI.
+</p>
+
+<h2>Tipos de errores</h2>
+<ul>
+<li><strong>Error de bit:</strong> Solo un bit cambia de 0 a 1 o viceversa. 
+Ejemplo: el carácter "A" (01000001) podría recibirse como "B" (01000010). 
+Este tipo de error suele deberse a interferencias eléctricas o ruido en el canal.</li>
+
+<li><strong>Error de ráfaga:</strong> Dos o más bits se alteran, no necesariamente consecutivos. 
+Ejemplo: un bloque de 8 bits puede recibir 3 alteraciones en posiciones distintas. 
+Es más común en transmisiones serie y suele estar asociado a fallos de sincronización o ruido prolongado.</li>
+</ul>
+
+<h2>Mecanismos de detección</h2>
+<p>
+Los mecanismos de detección usan <strong>bits redundantes</strong> para verificar la integridad de los datos. 
+No corrigen el error, pero permiten identificarlo y solicitar retransmisión.
+</p>
+
+<h3>1. Verificación de redundancia vertical (VRC)</h3>
+<p>
+Se añade un bit de paridad al final de cada unidad de datos. 
+Si se usa paridad par, el número total de unos debe ser par; si se usa paridad impar, debe ser impar. 
+<strong>Ventaja:</strong> simple y rápido. 
+<strong>Limitación:</strong> no detecta todos los errores de ráfaga.
+</p>
+
+<h3>2. Verificación de redundancia longitudinal (LRC)</h3>
+<p>
+Los datos se organizan en una matriz de filas y columnas. 
+Se calcula un bit de paridad para cada columna y se agrega como fila extra. 
+<strong>Ventaja:</strong> detecta mejor errores múltiples. 
+<strong>Limitación:</strong> requiere más procesamiento y bits adicionales.
+</p>
+
+<h3>3. Verificación de redundancia cíclica (CRC)</h3>
+<p>
+Se basa en la división polinómica en binario. 
+El transmisor añade un bloque de redundancia calculado con un polinomio generador. 
+El receptor realiza la misma operación: si el resto es distinto de cero, hay error. 
+<strong>Ventaja:</strong> muy eficaz para detectar errores de ráfaga largos. 
+<strong>Aplicación:</strong> ampliamente usado en Ethernet, discos duros y protocolos de red.
+</p>
+
+<h3>4. Sumas de comprobación (Checksum)</h3>
+<p>
+Los datos se dividen en segmentos y se suman usando complemento a uno. 
+El resultado se complementa y se envía junto con los datos. 
+El receptor repite la operación y compara. 
+<strong>Ventaja:</strong> usado en protocolos como TCP/IP. 
+<strong>Limitación:</strong> menos potente que CRC para ráfagas largas.
+</p>
+
+<h2>Mecanismos de corrección</h2>
+<p>
+La corrección puede hacerse de dos formas:
+<ul>
+<li><strong>Retransmisión:</strong> el receptor solicita al emisor que reenvíe los datos cuando detecta un error (ARQ – Automatic Repeat reQuest).</li>
+<li><strong>Códigos de corrección automática:</strong> el receptor corrige el error sin necesidad de retransmisión, gracias a bits de redundancia adicionales.</li>
+</ul>
+</p>
+
+<h3>Código Hamming</h3>
+<p>
+El código Hamming añade bits de redundancia en posiciones específicas (potencias de 2). 
+Estos bits permiten identificar la posición exacta del error y corregirlo. 
+<strong>Ejemplo:</strong> un bloque de 7 bits de datos requiere 4 bits de redundancia, formando un bloque de 11 bits. 
+<strong>Ventaja:</strong> corrige errores de un solo bit y detecta errores dobles. 
+<strong>Aplicación:</strong> usado en memorias RAM y sistemas de transmisión confiables.
+</p>
+
+<h2>Ejemplo práctico</h2>
+<p>
+Supongamos que se transmite el bloque <code>1011001</code> con un bit de paridad par. 
+El transmisor añade un <code>0</code> para que el número total de unos sea par: <code>10110010</code>. 
+Si el receptor recibe <code>10110011</code>, detecta que el número de unos es impar y concluye que hubo un error.
+</p>
+
+
+<h2>Imagen ilustrativa del proceso</h2>
+<img src="https://image2.slideserve.com/4630991/detecci-n-de-errores-l.jpg" alt="Detección y corrección de errores">
+
+<p>
+La imagen muestra cómo los bits de redundancia se agregan a los datos transmitidos, y cómo el receptor puede detectar errores utilizando VRC, LRC, CRC o checksum.
+</p>
+
+<h2>Video relacionado</h2>
+<p>
+Consulta un video explicativo de los mecanismos de detección y corrección de errores:  
+<a href="https://www.bing.com/videos/riverview/relatedvideo?q=5.5+Mecanismos+de+detecci%c3%b3n+y+correcci%c3%b3n+de+errores.+telecomunicaciones&&view=riverview&mmscn=mtsc&mid=50EE9973AEDD79B7A53B50EE9973AEDD79B7A53B&&aps=0&FORM=VMSOVR" target="_blank">Video 5.5 – Detección y corrección de errores</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='modelo.html'">
+        Regresar al Tema de Modelos de Red
+    </button>
+</div>
+
+</div>
+</body>
+</html>

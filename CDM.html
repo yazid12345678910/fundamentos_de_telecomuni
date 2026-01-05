@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.2.4 CDM – División de Código</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1150px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+}
+img{
+    display: block;
+    max-width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.2.4 CDM – Multiplexación por División de Código</h1>
+
+<h2>¿Qué es CDM?</h2>
+<p>
+La <strong>multiplexación por división de código</strong>, también conocida como
+<strong>Acceso Múltiple por División de Código</strong> o <strong>CDMA</strong> (del inglés
+<em>Code Division Multiple Access</em>), es una técnica de multiplexación basada
+en la tecnología de <strong>espectro expandido</strong> (<em>spread spectrum</em>).
+</p>
+
+<p>
+En esta técnica, cada señal se codifica con un <strong>patrón exclusivo</strong> antes
+de transmitirse. Luego, todas las señales se mezclan en el medio físico. En el
+receptor, usando el mismo patrón, se recupera únicamente la señal deseada.
+</p>
+
+<p>
+Aunque es muy común en comunicaciones inalámbricas (radiofrecuencia), también
+puede aplicarse en sistemas de fibra óptica o cable.
+</p>
+
+<h2>Imagen ilustrativa del CDM</h2>
+
+<p>
+<a href="https://th.bing.com/th/id/R.c8e2b745a92e12d9b0173446aca2b8b3?rik=ql3bwWZa6XOtLA&riu=http%3a%2f%2fzimbronapps.com%2fwp-content%2fuploads%2f2017%2f11%2fCDM.jpg&ehk=e%2ftWQ4Lym7sIVCS%2fx9X6pBxtO41I2V1rwqkFXkN15nE%3d&risl=&pid=ImgRaw&r=0" target="_blank">
+    <img src="https://th.bing.com/th/id/R.c8e2b745a92e12d9b0173446aca2b8b3?rik=ql3bwWZa6XOtLA&riu=http%3a%2f%2fzimbronapps.com%2fwp-content%2fuploads%2f2017%2f11%2fCDM.jpg&ehk=e%2ftWQ4Lym7sIVCS%2fx9X6pBxtO41I2V1rwqkFXkN15nE%3d&risl=&pid=ImgRaw&r=0"
+         alt="Esquema Multiplexación por División de Código (CDM)">
+</a>
+</p>
+
+<h2>Explicación de la imagen</h2>
+
+<p>
+La imagen representa el principio básico de la multiplexación por división de
+código (CDM / CDMA):
+</p>
+
+<ul>
+    <li><strong>Señales Entrantes:</strong> Cada usuario tiene su propia señal original.</li>
+    <li><strong>Código único de cada usuario:</strong> Antes de transmitir, cada señal se
+    “mezcla” con un código exclusivo. Este código es lo que hace única a cada
+    transmisión dentro del medio compartido.</li>
+    <li><strong>Mezcla de señales:</strong> Las señales codificadas se combinan todas
+    juntas y se transmiten por el mismo canal físico.</li>
+    <li><strong>Filtro / correlación en el receptor:</strong> En recepción, cada señal
+    se recupera filtrando (o correlacionando) con el mismo patrón de código
+    exclusivo que se usó al transmitirla.</li>
+</ul>
+
+<p>
+La técnica de espectro expandido hace posible que varias transmisiones
+coexistan en el mismo ancho de banda sin interferirse, siempre que se usen
+códigos ortogonales o pseudoaleatorios correctamente diseñados.
+</p>
+
+<h2>Características principales del CDM</h2>
+<ul>
+    <li>Multiplexación de varias señales en el mismo canal físico.</li>
+    <li>Uso de códigos exclusivos para cada usuario.</li>
+    <li>Requiere sincronización entre transmisor y receptor.</li>
+    <li>Alta inmunidad al ruido y a interferencias.</li>
+    <li>Utilizado ampliamente en <strong>comunicaciones móviles</strong> (3G) y
+        sistemas de comunicación por satélite.</li>
+</ul>
+
+<h2>Ventajas del CDM</h2>
+<ul>
+    <li>Multiplexación eficiente y escalable.</li>
+    <li>Mayor seguridad y privacidad gracias al uso de códigos.</li>
+    <li>Mejor rendimiento en presencia de ruido.</li>
+    <li>Capacidad de coexistir con otras transmisiones sin interferencia significativa.</li>
+</ul>
+
+<h2>Desventajas del CDM</h2>
+<ul>
+    <li>Requiere algoritmos complejos de correlación en el receptor.</li>
+    <li>Sincronización crítica para funcionamiento correcto.</li>
+    <li>Mayor consumo computacional que otras técnicas de multiplexación.</li>
+</ul>
+
+<h2>Aplicaciones del CDM</h2>
+<ul>
+    <li>Redes celulares 3G (CDMA)</li>
+    <li>Redes troncales por fibra óptica (con espectro expandido)</li>
+    <li>Comunicaciones satelitales</li>
+    <li>Redes de sensores inalámbricos</li>
+</ul>
+<p>
+<a href="http://www.itpn.mx/recursosisc/5semestre/fundamentosdetelecomunicaciones/Unidad%20V.pdf" target="_blank">
+En telecomunicación: Multiplexación por División de Longitud de Onda (WDM) – ITPN
+</a>
+</p>
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

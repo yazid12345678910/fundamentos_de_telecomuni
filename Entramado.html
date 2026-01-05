@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.1.3 Entramado – Store and Forward</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 25px;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+
+/* Diagrama */
+.diagrama{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 30px 0;
+    text-align: center;
+}
+.bloque{
+    background: #e6f0ff;
+    padding: 15px;
+    border-radius: 10px;
+    width: 28%;
+    border: 2px solid #003366;
+}
+.flecha{
+    font-size: 35px;
+    color: #003366;
+}
+
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 60%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.1.3 Entramado</h1>
+<h2>Store and Forward</h2>
+
+<h2>¿Qué es Store and Forward?</h2>
+<p>
+<strong>Store and Forward</strong> (almacenar y reenviar) es una técnica de
+telecomunicaciones en la que la información se envía primero a una
+<strong>estación intermedia</strong> o <strong>nodo</strong>, donde se almacena temporalmente,
+se verifica su integridad y posteriormente se envía a su destino final
+o a otro nodo intermedio.
+</p>
+
+<p>
+Esta técnica es ampliamente utilizada en <strong>redes con conectividad intermitente</strong>,
+largos retardos, altas tasas de error o cuando no existe una conexión directa
+extremo a extremo.
+</p>
+
+<p>
+El nodo intermedio valida la <strong>integridad del mensaje</strong> antes de reenviarlo,
+lo que aumenta la confiabilidad de la comunicación.
+</p>
+
+<h2>Características del Store and Forward</h2>
+<ul>
+    <li>Los mensajes se almacenan temporalmente en nodos intermedios.</li>
+    <li>Se verifica la integridad antes de reenviar.</li>
+    <li>No ofrece servicios en tiempo real.</li>
+    <li>Ideal para redes tolerantes al retraso.</li>
+    <li>Muy utilizado en sistemas de mensajería.</li>
+</ul>
+
+<h2>Diagrama de funcionamiento Store and Forward</h2>
+<div class="diagrama">
+    <div class="bloque">
+        <strong>Emisor</strong><br>
+        Genera el mensaje
+    </div>
+    <div class="flecha">➡</div>
+    <div class="bloque">
+        <strong>Nodo intermedio</strong><br>
+        Almacena<br>
+        Verifica integridad<br>
+        Reenvía
+    </div>
+    <div class="flecha">➡</div>
+    <div class="bloque">
+        <strong>Receptor</strong><br>
+        Recibe el mensaje
+    </div>
+</div>
+
+<h3>Explicación del diagrama</h3>
+<p>
+El emisor envía el mensaje hacia un nodo intermedio. Este nodo almacena
+la información, verifica que no tenga errores y, cuando las condiciones
+son adecuadas, la reenvía al receptor final. Si la red falla, el mensaje
+permanece almacenado hasta que pueda ser enviado.
+</p>
+
+<h2>Aplicación en redes modernas</h2>
+<p>
+La técnica Store and Forward tiene su origen en las
+<strong>Redes Tolerantes al Retardo (DTN)</strong> y es común en entornos como:
+</p>
+<ul>
+    <li>Redes móviles</li>
+    <li>Comunicaciones en zonas remotas o desérticas</li>
+    <li>Sistemas espaciales</li>
+    <li>Sistemas de mensajería empresarial</li>
+</ul>
+
+<h2>Escenarios de uso</h2>
+
+<h3>Escenario 1: Importaciones asíncronas</h3>
+<p>
+Se utiliza en sistemas de mensajería como <strong>JMS, MQ y MQJMS</strong>.
+Los mensajes se almacenan cuando el destino no está disponible
+y se envían posteriormente.
+</p>
+
+<h3>Escenario 2: Importaciones sincrónicas (Web Services)</h3>
+<p>
+Aunque el servicio web es sincrónico, se llama de manera asíncrona.
+Si ocurre un error de ejecución, el mensaje se guarda en una cola
+hasta que el servicio esté disponible.
+</p>
+
+<h3>Escenario 3: Exportación SCA</h3>
+<p>
+Cuando una exportación SCA genera una excepción, la primera
+solicitud falla y las siguientes se almacenan en una cola hasta
+resolver el problema.
+</p>
+
+<h3>Escenario 4: Exportaciones asincrónicas</h3>
+<p>
+En exportaciones basadas en mensajería, los mensajes se guardan
+automáticamente cuando ocurren errores de ejecución, garantizando
+que no se pierda la información.
+</p>
+
+<h2>Relación con códigos de línea</h2>
+<p>
+El correcto funcionamiento del Store and Forward depende de la
+transmisión confiable de datos, lo cual se apoya en los
+<strong>códigos de línea</strong> usados en telecomunicaciones.
+</p>
+
+<p>
+<a href="codigos_de_línea..html" target="_blank">
+Consultar códigos de línea en telecomunicaciones
+</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

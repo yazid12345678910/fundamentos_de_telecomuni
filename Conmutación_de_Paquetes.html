@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>4.1.2 Conmutación de Paquetes – X.25 y Frame Relay</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 25px;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td{
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+th{
+    background: #003366;
+    color: white;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 60%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>4.1.2 Conmutación de Paquetes</h1>
+<h2>X.25 y Frame Relay</h2>
+
+<h2>¿Qué es la Conmutación por Paquetes?</h2>
+<p>
+La <strong>conmutación por paquetes</strong> es un método de conmutación utilizado en
+redes <strong>WAN</strong> en el que los datos se dividen en pequeños bloques llamados
+<strong>paquetes</strong>. Estos paquetes se envían de forma independiente a través de la red
+y se reensamblan en el destino.
+</p>
+
+<p>
+En este tipo de conmutación, los dispositivos de red comparten un
+<strong>circuito virtual permanente (PVC)</strong>, el cual es similar a un enlace punto a punto,
+pero sin reservar físicamente el canal durante toda la transmisión.
+</p>
+
+<p>
+Tecnologías como <strong>X.25</strong>, <strong>Frame Relay</strong> y <strong>SMDS</strong> son ejemplos de redes WAN
+basadas en conmutación por paquetes. La más utilizada fue <strong>Frame Relay</strong>.
+</p>
+
+<h2>X.25</h2>
+<p>
+<strong>X.25</strong> fue el primer servicio estándar de red pública de datos, especificado en
+el año <strong>1976</strong>. Fue diseñado para funcionar sobre medios físicos poco confiables,
+por lo que incorpora múltiples mecanismos de control y corrección de errores.
+</p>
+
+<h3>Características de X.25</h3>
+<ul>
+    <li>Especifica las capas física, de enlace y de red del modelo OSI.</li>
+    <li>Direccionamiento jerárquico X.121 con interconexión mundial.</li>
+    <li>Servicio orientado a conexión con orden garantizado.</li>
+    <li>Control de errores en cada enlace (ventana deslizante).</li>
+    <li>No apto para tráfico en tiempo real.</li>
+    <li>Tamaño de paquete típico de hasta 128 bytes.</li>
+    <li>Velocidades de 9.6 a 64 Kbps.</li>
+    <li>Actualmente se considera una tecnología obsoleta.</li>
+</ul>
+
+<h2>Frame Relay</h2>
+<p>
+<strong>Frame Relay</strong> es una versión aligerada de X.25, diseñada para redes más rápidas
+y confiables. Elimina gran parte del control de errores para mejorar el rendimiento,
+dejando la recuperación a las capas superiores como <strong>TCP/IP</strong>.
+</p>
+
+<h3>Características de Frame Relay</h3>
+<ul>
+    <li>Servicio no confiable (descarta tramas erróneas).</li>
+    <li>Optimizado para interconexión de LANs multiprotocolo.</li>
+    <li>Tamaño de trama de 1 a 8 KB.</li>
+    <li>Velocidades de acceso hasta 44.736 Mbps.</li>
+    <li>Utiliza principalmente circuitos virtuales permanentes (PVC).</li>
+    <li>Define calidad de servicio mediante CIR y EIR.</li>
+</ul>
+
+<h2>Comparación X.25 vs Frame Relay</h2>
+<table>
+<tr>
+    <th>Característica</th>
+    <th>X.25</th>
+    <th>Frame Relay</th>
+</tr>
+<tr>
+    <td>Control de errores</td>
+    <td>En cada enlace</td>
+    <td>En los hosts finales</td>
+</tr>
+<tr>
+    <td>Velocidad</td>
+    <td>Baja</td>
+    <td>Alta</td>
+</tr>
+<tr>
+    <td>Capas OSI</td>
+    <td>1, 2 y 3</td>
+    <td>1 y 2</td>
+</tr>
+<tr>
+    <td>Eficiencia</td>
+    <td>Baja</td>
+    <td>Alta</td>
+</tr>
+<tr>
+    <td>Uso actual</td>
+    <td>Obsoleto</td>
+    <td>En desuso</td>
+</tr>
+</table>
+
+<h2>Términos importantes de Frame Relay</h2>
+<ul>
+    <li><strong>DLCI:</strong> Identificador del circuito virtual.</li>
+    <li><strong>LMI:</strong> Interfaz de administración local.</li>
+    <li><strong>CIR:</strong> Velocidad garantizada por el proveedor.</li>
+    <li><strong>DE:</strong> Tramas descartables en congestión.</li>
+    <li><strong>FECN / BECN:</strong> Notificación de congestión.</li>
+</ul>
+
+<h2>Fuente académica confiable</h2>
+<p>
+<a href="https://informatica.uv.es/iiguia/AER/Tema8_Frame_Relay.pdf" target="_blank">
+Universidad de Valencia – Frame Relay (PDF)
+</a>
+</p>
+
+<h2>Videos complementarios</h2>
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?q=4.1.2+Conmutaci%c3%b3n+de+Paquetes+(X.25%2c+Frame+Relay)+artuculo.&&view=riverview&mmscn=mtsc&mid=1D24D2BFB229F793973A1D24D2BFB229F793973A&&aps=0&FORM=VMSOVR" target="_blank">
+Video: Introducción a X.25 y Frame Relay
+</a>
+</p>
+
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?q=4.1.2+Conmutaci%c3%b3n+de+Paquetes+(X.25%2c+Frame+Relay)+artuculo.&&view=riverview&mmscn=mtsc&mid=009C7258BAC294C7A499009C7258BAC294C7A499&&aps=3052&FORM=VMSOVR" target="_blank">
+Video: Funcionamiento de la Conmutación por Paquetes
+</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='tecnica.html'">
+        Regresar al Menú de Técnicas de Conmutación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

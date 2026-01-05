@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<title>3.4 Códigos de Línea</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1100px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 25px;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+th, td{
+    border: 1px solid #333;
+    padding: 10px;
+    text-align: center;
+}
+th{
+    background: #003366;
+    color: white;
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 60%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>3.4 Códigos de Línea</h1>
+
+<h2>¿Qué es un código de línea?</h2>
+
+<p>
+En telecomunicaciones, un <strong>código de línea</strong> es una técnica de
+<strong>modulación en banda base</strong> utilizada para representar datos digitales
+mediante señales eléctricas que varían en amplitud, polaridad o transición a lo
+largo del tiempo.
+</p>
+
+<p>
+Estos códigos permiten transportar información digital representando los
+<strong>bits 0 y 1</strong> mediante impulsos eléctricos o cambios de nivel de voltaje.
+</p>
+
+<h2>Características de los códigos de línea</h2>
+
+<ul>
+    <li><strong>Sincronización:</strong> Permite recuperar el reloj del receptor y determinar el tiempo de cada bit.</li>
+    <li><strong>Detección de errores:</strong> Capacidad para identificar anomalías en la señal.</li>
+    <li><strong>Inmunidad al ruido:</strong> Resistencia ante interferencias externas.</li>
+    <li><strong>Espectro:</strong> Relación entre el espectro de la señal y la respuesta del canal.</li>
+    <li><strong>Ancho de banda:</strong> Rango de frecuencias necesarias para la transmisión.</li>
+    <li><strong>Transparencia:</strong> Independencia del código respecto a la secuencia de bits transmitida.</li>
+</ul>
+
+<h2>Código de Línea RZ (Return to Zero)</h2>
+
+<p>
+El código <strong>RZ</strong> o Retorno a Cero es un sistema de codificación en el que
+la señal regresa a nivel cero dentro del intervalo de cada bit. Esto facilita la
+recuperación del reloj en el receptor.
+</p>
+
+<p>
+Su principal desventaja es que requiere un <strong>mayor ancho de banda</strong> en
+comparación con los códigos NRZ, ya que presenta más transiciones.
+</p>
+
+<h2>Código de Línea AMI (Alternate Mark Inversion)</h2>
+
+<p>
+El código <strong>AMI</strong> es un esquema bipolar en el cual:
+</p>
+
+<ul>
+    <li>El bit <strong>0</strong> se representa por ausencia de señal.</li>
+    <li>El bit <strong>1</strong> se representa por pulsos de polaridad positiva y negativa de forma alternada.</li>
+</ul>
+
+<p>
+Este método elimina la componente de corriente continua (DC) y facilita la detección
+de errores. Sin embargo, largas secuencias de ceros pueden dificultar la sincronización.
+</p>
+
+<h2>Código de Línea Manchester</h2>
+
+<p>
+La <strong>codificación Manchester</strong> es una técnica bifase en la que cada bit
+presenta una transición en la mitad del intervalo de tiempo, lo que permite obtener
+el reloj directamente de la señal.
+</p>
+
+<p>
+Es un código <strong>autosincronizado</strong> y muy confiable, aunque consume el doble
+de ancho de banda. Fue ampliamente utilizado en tecnologías como <strong>Ethernet</strong>.
+</p>
+
+<h2>Comparación de códigos de línea</h2>
+
+<table>
+<tr>
+    <th>Código</th>
+    <th>Sincronización</th>
+    <th>Ancho de Banda</th>
+    <th>Ventaja principal</th>
+</tr>
+<tr>
+    <td>RZ</td>
+    <td>Buena</td>
+    <td>Alto</td>
+    <td>Facilita la recuperación del reloj</td>
+</tr>
+<tr>
+    <td>AMI</td>
+    <td>Buena</td>
+    <td>Medio</td>
+    <td>No presenta componente DC</td>
+</tr>
+<tr>
+    <td>Manchester</td>
+    <td>Excelente</td>
+    <td>Alto</td>
+    <td>Autosincronización confiable</td>
+</tr>
+</table>
+
+<h2>Fuente de consulta</h2>
+
+<p>
+<a href="https://sites.google.com/view/proyectofinaldetelecomunicacio/3-modulaci%C3%B3n/3-4-c%C3%B3digos-de-l%C3%ADnea"
+target="_blank">
+Códigos de Línea – Proyecto Final de Telecomunicaciones
+</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='modulacion.html'">
+        Regresar al menú de modulación
+    </button>
+</div>
+
+</div>
+</body>
+</html>

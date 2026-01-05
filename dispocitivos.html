@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>5.3 Características funcionales de los dispositivos</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1200px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+}
+img{
+    display: block;
+    max-width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>5.3 Características funcionales de los dispositivos</h1>
+
+<p>
+Los dispositivos de comunicación son elementos físicos que permiten que dos o más
+computadores intercambien datos dentro de una red. Cada dispositivo tiene una
+función específica, desde conectar terminales hasta optimizar la transmisión de
+información y mejorar el desempeño de la red. :contentReference[oaicite:1]{index=1}
+</p>
+
+<h2>Imagen general de los dispositivos de comunicación</h2>
+
+<p>
+<a href="https://tse2.mm.bing.net/th/id/OIP.7t9yCulRdHtRtDHyxnpWLwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" target="_blank">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.7t9yCulRdHtRtDHyxnpWLwHaEK?rs=1&pid=ImgDetMain&o=7&rm=3"
+         alt="Dispositivos de comunicación en redes">
+</a>
+</p>
+
+<h2>Descripción de la imagen</h2>
+<p>
+La imagen muestra distintos dispositivos de red utilizados para la transmisión,
+recepción y gestión de datos. Se observa la interacción entre equipos como
+terminales, adaptadores, módems, multicanalizadores, concentradores y
+procesadores de comunicación, que juntos permiten que la información viaje
+desde el origen hasta su destino de forma eficiente y confiable.
+</p>
+
+<h2>Terminales</h2>
+<p>
+Los <strong>terminales</strong> son puntos donde se conecta un sistema central con
+dispositivos secundarios. Pueden estar conectados de forma <em>punto a punto</em>,
+lo que permite comunicación bidireccional directa, o mediante un esquema
+<em>multipunto</em>, donde un central coordina varias terminales conectadas,
+economizando líneas y puertos, aunque con mayor complejidad de software y
+hardware. :contentReference[oaicite:2]{index=2}
+</p>
+
+<h2>Adaptadores de comunicación</h2>
+<p>
+Los <strong>adaptadores de comunicación</strong> son componentes que preparan los
+datos para la transmisión sobre el medio. Esto incluye serializar los datos,
+insertar caracteres de control, sincronizar la trama, manejar detección y
+corrección de errores, y encuadrar los bloques de información transmisibles.
+Originalmente eran específicos para cada tipo de enlace, pero ahora suelen
+ser tarjetas inteligentes con procesadores y memoria integrada. :contentReference[oaicite:3]{index=3}
+</p>
+
+<h2>COMPRESORES/DESCOMPRESORES (CODES)</h2>
+<p>
+Los <strong>CODES</strong> (Compresores/Descompresores de datos) reducen el tamaño
+de los mensajes para optimizar la transmisión sin perder información. Trabajan
+en pares y utilizan algoritmos sofisticados para compactar datos, logrando
+relaciones de compresión por encima de 2:1, manteniendo reversibilidad. :contentReference[oaicite:4]{index=4}
+</p>
+
+<h2>Módems</h2>
+<p>
+Los <strong>módems</strong> convierten señales digitales en analógicas y viceversa,
+permitiendo la comunicación a través de medios analógicos. Pueden ser
+síncronos o asíncronos, y pueden incluir funciones de sincronización,
+discado automático y respuesta automática, así como variantes como
+bicani­alizadores o multicanalizadores. :contentReference[oaicite:5]{index=5}
+</p>
+
+<h2>Multicanalizadores</h2>
+<p>
+Los <strong>multicanalizadores</strong> permiten que múltiples estaciones de
+trabajo o unidades de procesamiento compartan una sola línea de comunicación,
+reduciendo costos en puertos, módems, adaptadores y líneas telefónicas. Se
+pueden implementar usando técnicas como FDM (división de frecuencia) o TDM
+(división de tiempo). :contentReference[oaicite:6]{index=6}
+</p>
+
+<h2>Concentradores</h2>
+<p>
+Los <strong>concentradores</strong> son dispositivos inteligentes con
+microprocesadores que centralizan líneas de comunicación, permiten sondeo de
+terminales, conversión de protocolos y códigos, control de errores y otras
+funciones de gestión local de datos, reduciendo carga en el procesador central. :contentReference[oaicite:7]{index=7}
+</p>
+
+<h2>Controladores y procesadores de comunicaciones</h2>
+<p>
+Los <strong>controladores</strong> o procesadores nodales coordinan grupos de
+terminales y gestionan funciones distribuidas de procesamiento de datos. Los
+<strong>procesadores de comunicaciones (FEPs)</strong> son sistemas especializados
+diseñados para administrar tráfico de redes con gran eficiencia, liberando
+recursos del procesador central para otras tareas críticas. :contentReference[oaicite:8]{index=8}
+</p>
+
+<h2>Fuente de consulta</h2>
+<p>
+Consulta completa en:  
+<a href="https://u6dispositivosdecomunicacionitstulum.wordpress.com/6-1-caracteristicas-funcionales-dispositivos-de-comunicacion/" target="_blank">
+Dispositivos de Comunicación – ITSTULUM
+</a> :contentReference[oaicite:9]{index=9}
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='modelo.html'">
+        Regresar al Tema de Modelos de Red
+    </button>
+</div>
+
+</div>
+</body>
+</html>

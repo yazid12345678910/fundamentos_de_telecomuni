@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>5.1 Introducción al Modelo de Referencia OSI</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.contenedor{
+    max-width: 1150px;
+    background: rgba(255,255,255,0.97);
+    padding: 25px;
+    border-radius: 15px;
+    text-align: justify;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+h1, h2, h3{
+    background: linear-gradient(90deg, #003366, #0056b3);
+    color: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 20px;
+}
+p{
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+ul{
+    margin-left: 30px;
+}
+img{
+    display: block;
+    max-width: 90%;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+a{
+    color: #0056b3;
+    font-weight: bold;
+    text-decoration: none;
+}
+a:hover{
+    text-decoration: underline;
+}
+.footer-buttons{
+    margin-top: 30px;
+    text-align: center;
+}
+.footer-buttons button{
+    width: 65%;
+    padding: 12px;
+    background: linear-gradient(90deg, #8b0000, #ff0000);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.footer-buttons button:hover{
+    background: linear-gradient(90deg, #ff0000, #ff6b6b);
+}
+</style>
+</head>
+
+<body>
+<div class="contenedor">
+
+<h1>5.1 Introducción al Modelo de Referencia OSI</h1>
+
+<h2>¿Qué es el modelo OSI?</h2>
+<p>
+El <strong>modelo de referencia OSI</strong> (Open Systems Interconnection) fue creado por la ISO en 1984
+para solucionar problemas de incompatibilidad entre redes desarrolladas con diferentes implementaciones
+de hardware y software. Este modelo estandariza la forma en que los sistemas de red se comunican, asegurando
+interoperabilidad entre distintas tecnologías.
+</p>
+
+<p>
+El modelo OSI permite entender cómo los datos viajan desde un programa de aplicación en un computador
+hasta otro programa en otro computador a través de la red.
+</p>
+
+<h2>Origen, destino y paquetes de datos</h2>
+<p>
+Los datos básicos se componen de bits (0 y 1), agrupados en bytes, kilobytes, megabytes, etc. Para enviar
+información a través de la red, los datos se empaquetan en <strong>paquetes de datos</strong>, que incluyen
+información de origen, destino y elementos necesarios para garantizar la comunicación confiable.
+</p>
+
+<h2>Medios de transmisión</h2>
+<p>
+El término <strong>medio</strong> se refiere al material a través del cual viajan los paquetes de datos. Pueden ser:
+</p>
+<ul>
+    <li>Cables telefónicos</li>
+    <li>UTP de categoría 5 (Ethernet 10BASE-T)</li>
+    <li>Cable coaxial (TV por cable)</li>
+    <li>Fibra óptica (transporte de luz)</li>
+    <li>Medios inalámbricos: ondas de radio, microondas, luz visible o infrarroja</li>
+</ul>
+
+<h2>Imagen ilustrativa del modelo OSI</h2>
+
+<p>
+<a href="https://tse4.mm.bing.net/th/id/OIP.CzkcNZE3-skDFltq5g-AtQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" target="_blank">
+    <img src="https://tse4.mm.bing.net/th/id/OIP.CzkcNZE3-skDFltq5g-AtQHaEK?rs=1&pid=ImgDetMain&o=7&rm=3" 
+         alt="Modelo de Referencia OSI">
+</a>
+</p>
+
+<h2>Descripción de la imagen</h2>
+<p>
+La imagen muestra el <strong>modelo de referencia OSI</strong> con sus <strong>7 capas</strong> principales:
+</p>
+<ul>
+    <li><strong>Capa Física:</strong> Transmite los bits a través del medio físico.</li>
+    <li><strong>Capa de Enlace de Datos:</strong> Garantiza la transmisión libre de errores entre nodos conectados.</li>
+    <li><strong>Capa de Red:</strong> Determina rutas y direccionamiento de los paquetes hacia el destino.</li>
+    <li><strong>Capa de Transporte:</strong> Asegura la entrega confiable de datos entre sistemas finales.</li>
+    <li><strong>Capa de Sesión:</strong> Maneja las conexiones y sesiones entre aplicaciones.</li>
+    <li><strong>Capa de Presentación:</strong> Traduce y codifica los datos para que sean entendibles por la aplicación.</li>
+    <li><strong>Capa de Aplicación:</strong> Interfaz directa con programas de usuario, como correo electrónico o navegadores.</li>
+</ul>
+
+<h2>Analogías para comprender el modelo</h2>
+<p>
+El concepto de capas permite analizar la comunicación en diferentes niveles. Por ejemplo,
+una conversación entre un joven y su abuela puede dividirse en:
+</p>
+<ul>
+    <li>Idea (lo que se desea comunicar)</li>
+    <li>Representación (idioma o forma de expresión)</li>
+    <li>Método de entrega (tono, modales)</li>
+    <li>Medio (voz, acción física)</li>
+</ul>
+<p>
+Esto ayuda a identificar problemas y a solucionarlos, de forma análoga a cómo funcionan las capas OSI en redes.
+</p>
+
+
+<p>
+<a href="https://users.exa.unicen.edu.ar/catedras/comdat1/material/ElmodeloOSI.pdf" target="_blank">
+Documento PDF completo – Modelo OSI (ISO)
+</a>
+</p>
+
+<p>
+<a href="https://www.bing.com/videos/riverview/relatedvideo?q=5.1+Introducci%c3%b3n+al+modelo+de+referencia+OSI..+pdf&&view=riverview&mmscn=mtsc&mid=D0C8EBB3D2BA1EF501E3D0C8EBB3D2BA1EF501E3&&aps=3&FORM=VMSOVR" target="_blank">
+Video explicativo – Introducción al Modelo OSI
+</a>
+</p>
+
+<div class="footer-buttons">
+    <button onclick="location.href='modelo.html'">
+        Regresar al Tema de Modelos de Red
+    </button>
+</div>
+
+</div>
+</body>
+</html>
